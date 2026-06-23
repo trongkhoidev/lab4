@@ -1,58 +1,57 @@
 # BÁO CÁO LAB 4: Cấu hình CI/CD Pipeline với GitHub Actions
 
 ## PHẦN A – MINH CHỨNG BẮT BUỘC
-(Sinh viên thực hiện và chụp ảnh màn hình chèn vào phần dưới đây)
 
 ### 1. Unit Test Local
-**Hướng dẫn chụp:** 
-Mở Terminal, chạy `python -m unittest test_main.py`. Chụp màn hình cho thấy dòng chữ "Ran 2 tests" và "OK".
 
-`<chèn ảnh chạy test local ra chữ OK vào đây>`
+![1782218585271](image/Bao_Cao_Lab_4/1782218585271.png)
 
 ### 2. Cấu trúc Pipeline
-**Hướng dẫn chụp:** 
-Chụp ảnh cây thư mục trong VS Code hiển thị rõ các file `.github/workflows/python-ci.yml`.
 
-`<chèn ảnh cấu trúc thư mục vào đây>`
+![1782218627448](image/Bao_Cao_Lab_4/1782218627448.png)
 
 ### 3. Nội dung YAML
-**Hướng dẫn chụp:** 
-Mở file `python-ci.yml` và chụp màn hình toàn bộ đoạn mã cấu hình YAML bên trong.
 
-`<chèn ảnh nội dung file yml vào đây>`
+![1782218652539](image/Bao_Cao_Lab_4/1782218652539.png)
 
 ### 4. Pipeline chạy thành công
-**Hướng dẫn chụp:** 
+
+**Hướng dẫn chụp:**
 Chụp tab **Actions** trên GitHub, hiển thị một workflow (dấu tích xanh) đã được chạy thành công trên máy ảo.
 
 `<chèn ảnh workflow chạy thành công vào đây>`
 
 ### 5. Pipeline FAIL
-**Hướng dẫn chụp:** 
+
+**Hướng dẫn chụp:**
 Chụp Pull Request của Dev A sau khi cố tình làm sai code. Màn hình phải hiện dòng "All checks have failed" và vòng tròn đỏ/chữ X đỏ của GitHub Actions.
 
 `<chèn ảnh Pull request bị Fail vào đây>`
 
 ### 6. Nhật ký lỗi (Logs)
-**Hướng dẫn chụp:** 
+
+**Hướng dẫn chụp:**
 Chụp màn hình chi tiết lỗi (Details) khi nhấn vào dấu X đỏ. Có dòng báo `AssertionError: 2.45 != 2.8`
 
 `<chèn ảnh nhật ký lỗi vào đây>`
 
 ### 7. Sửa lỗi
-**Hướng dẫn chụp:** 
+
+**Hướng dẫn chụp:**
 Chụp màn hình commit của Dev A sau khi đã sửa lại công thức hệ số 4 đúng chuẩn trên VS Code.
 
 `<chèn ảnh commit sửa lỗi vào đây>`
 
 ### 8. Pipeline PASS
-**Hướng dẫn chụp:** 
+
+**Hướng dẫn chụp:**
 Chụp lại trang Pull Request, hệ thống chuyển sang dấu tích xanh lá cây với dòng chữ "All checks have passed".
 
 `<chèn ảnh Pull Request chuyển màu xanh PASS vào đây>`
 
 ### 9. Merge thành công
-**Hướng dẫn chụp:** 
+
+**Hướng dẫn chụp:**
 Chụp ảnh PR đã được Reviewer nhấn Merge thành công (có màu tím).
 
 `<chèn ảnh PR đã Merge vào đây>`
@@ -69,6 +68,7 @@ CD (Continuous Delivery/Deployment - Triển khai liên tục) là quá trình t
 
 **3. GitHub Actions đã thực hiện công việc gì trong bài thực hành này?**
 Nó đóng vai trò là một Robot/Hệ thống CI tự động:
+
 - Cấp phát một máy chủ ảo Ubuntu (runs-on: ubuntu-latest).
 - Kéo source code mới nhất về máy ảo.
 - Cài đặt Python 3.10.
@@ -90,6 +90,7 @@ Hệ thống CI sẽ không tự động phát hiện được, vì CI chỉ so 
 Hoạt động Viết bộ Test tiêu chuẩn (Test Cases/TDD) phải đầy đủ và khách quan; hoạt động Code Review (Duyệt code thủ công của con người kết hợp tự động của máy móc).
 
 **9. So sánh sự khác nhau giữa Kiểm thử thủ công, Unit Test, CI/CD:**
+
 - **Kiểm thử thủ công (Manual Testing):** Con người tự bật ứng dụng lên, nhập dữ liệu bằng tay và xem bằng mắt. Tốn thời gian, dễ sót lỗi và khó lặp lại liên tục với 1000 chức năng.
 - **Unit Test:** Con người viết một đoạn mã lập trình để nó tự động kiểm tra một hàm nhỏ (Unit) cực nhanh.
 - **CI/CD:** Hệ thống máy chủ tự động "Bóp cò" gọi các bài Unit Test kia chạy một cách âm thầm mỗi khi có ai đó tải code lên mạng, tự động nhắc nhở và tự động cảnh báo lỗi thay vì con người phải nhớ gõ lệnh trên máy.
